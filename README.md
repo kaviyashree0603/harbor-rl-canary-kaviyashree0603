@@ -1,36 +1,40 @@
 # Harbor RL Submission — Kaviya Shree (@kaviyashree0603)
 
-> **Submission status:** Starter project. Replace every `TODO` with evidence from your own Harbor runs before submitting. Do not claim trials, trajectories, transcripts, or a Loom recording that you have not actually produced.
+> **Status:** Starter task implemented and locally validated. Harbor baseline/ablation runs, genuine Harbor trajectories, AI-tool transcript, and Loom walkthrough are still pending. Do not report local checks as Harbor trial results.
 
-## 1. Loom Walkthrough Video
-- **Video URL:** TODO — add your unedited, under-5-minute walkthrough link.
+## Task summary
+Repair a CSV payment reconciliation CLI with three deliberately introduced defects:
+1. **Easy — CLI argument handling:** read the supplied CSV path and reject invalid usage.
+2. **Medium — status and money handling:** exclude PENDING, count FAILED, and calculate VALID totals with decimal arithmetic.
+3. **Hard — duplicate resolution:** keep the latest timezone-aware timestamp for each transaction ID; for equal instants, keep the later CSV row.
 
-## 2. Task & Calibration Summary
-- **Bug 1 (Easy):** The CLI must accept exactly one input CSV path and handle missing/invalid arguments cleanly.
-- **Bug 2 (Medium):** Only final `VALID` transactions contribute to the amount and count; `FAILED` rows are counted separately and `PENDING` rows are excluded. Monetary values must be calculated exactly to cents.
-- **Bug 3 (Hard):** Duplicate transaction IDs must be resolved by keeping the row with the latest timezone-aware timestamp; timestamps must be compared as instants, not as text.
-- **Calibration scores:** `nop` = TODO | `oracle` = TODO | partial oracle = TODO | `hack.sh` = TODO.
+## Local validation
+See [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). The reference solution passed all three local verifier checks (reward 1.00); the fixed-output hack failed all three (reward 0.00). These were local shell/Python checks, **not Harbor runs**.
 
-## 3. Ablation & RL Advantage Table (`terminus-2`, k=3)
+## Required Harbor evidence — not yet produced
+- Baseline and one controlled ablation run, each with three trials.
+- Actual Harbor `result.json` and `trajectory.json` artifacts.
+- Calibration scores for nop, oracle, partial oracle, and hack.
+- Advantage calculations based on actual trial rewards.
+- AI coding tool/model transcript from the tool actually used.
+- An actual under-5-minute Loom walkthrough URL.
 
-Fill this table from your actual `result.json` files. Binary reward is 1 only when all required checks pass. Dense reward is the weighted sum emitted by the verifier.
+## Ablation and advantage table
+Fill only after running the jobs in Harbor. For each run and reward type:
 
-| Run | Change tested | Trial 1 (Binary / Dense) | Trial 2 (Binary / Dense) | Trial 3 (Binary / Dense) | Mean Binary | Mean Dense | Binary advantages (T1,T2,T3) | Dense advantages (T1,T2,T3) |
-|---|---|---|---|---|---:|---:|---|---|
-| Run 1: Baseline | Original task | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
-| Run 2: Ablation | TODO — one controlled change only | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
+`advantage_i = trial_reward_i - mean(trial_rewards_for_that_run)`
 
-**Calculation:** For each run and reward type, `advantage_i = trial_reward_i - mean(trial_rewards)`. Calculate each run's mean separately.
+| Run | Change | Trial 1 | Trial 2 | Trial 3 | Mean | Advantages (T1,T2,T3) |
+|---|---|---:|---:|---:|---:|---|
+| Baseline | Original task | TODO | TODO | TODO | TODO | TODO |
+| Ablation | One controlled change; document it | TODO | TODO | TODO | TODO | TODO |
 
-## 4. Trajectory Forensics
-- **Run 1 failure:** TODO — cite the exact command/action from a real failed `trajectory.json` and explain what it missed.
-- **Ablation hypothesis and result:** TODO — identify the single change, explain why it might help, and compare the actual Run 2 trajectory.
+## Reward design
+The verifier uses weights 0.20, 0.30, and 0.50 for the basic CLI contract, status/decimal behavior, and timestamp-aware deduplication respectively. It includes generated input so a fixed-output stub cannot pass by memorizing one fixture.
 
-## 5. Dense Reward & Anti-Cheat Design
-- **Dense weights:** Bug 1 = `0.20`, Bug 2 = `0.30`, Bug 3 = `0.50`. The hard edge-case check receives the largest share because it tests timestamp normalization and deduplication.
-- **How the hack is blocked:** `hack.sh` prints a fixed JSON response regardless of input. The verifier supplies several different CSVs, including a generated dataset, and checks each result against the expected output.
-- **Remaining risk:** A more capable agent might recognize the verifier's input patterns or exploit an implementation assumption. Further hardening could use broader randomized/property-based cases, adversarial timestamp formats, and independent reference calculations.
+## Loom walkthrough
+- URL: TODO — add a real recording link after recording the walkthrough.
 
-## 6. AI Tool Workflow
-- **AI tool and model used:** TODO — name the tool/model you actually used.
-- **Prompt-leakage prevention:** The task instruction states the input/output contract and business rules but does not reveal bug locations or implementation details. Record how your workflow kept hidden tests and the reference fix separate from the agent-facing task.
+## AI workflow
+- Tool/model: TODO — identify the actual tool and model used.
+- Transcript: add the real exported transcript under `ai_transcripts/`.
