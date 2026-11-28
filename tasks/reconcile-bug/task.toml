@@ -4,7 +4,7 @@ schema_version = "1.4"
 name = "kaviyashree0603/reconcile-bug"
 version = "1.0.0"
 description = "Repair a CSV payment reconciliation CLI with three bugs."
-authors = ["Kaviya Shree"]
+authors = [{ name = "Kaviya Shree" }]
 keywords = ["python", "debugging", "csv", "reconciliation", "rl"]
 
 [metadata]
@@ -14,6 +14,7 @@ tags = ["python", "debugging", "csv", "cli"]
 
 [verifier]
 timeout_sec = 120.0
+environment_mode = "separate"
 
 [agent]
 timeout_sec = 300.0
