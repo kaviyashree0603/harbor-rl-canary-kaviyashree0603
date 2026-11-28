@@ -1,0 +1,26 @@
+schema_version = "1.4"
+
+[task]
+name = "kaviyashree0603/reconcile-bug"
+version = "1.0.0"
+description = "Repair a CSV payment reconciliation CLI with three bugs."
+authors = ["Kaviya Shree"]
+keywords = ["python", "debugging", "csv", "reconciliation", "rl"]
+
+[metadata]
+difficulty = "medium"
+category = "programming"
+tags = ["python", "debugging", "csv", "cli"]
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
